@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-05T12:00+01:00",
+ "aktualizovano": "2026-12-05T15:00+01:00",
  "soutez": "Jihomoravská liga mužů",
  "odkaz": "https://repre.ceskyflorbal.cz/competition/detail/overview/6JM6?divisionId=5598&competitionFisId=4653",
  "tymy": [
@@ -10,18 +10,35 @@
    "zkratka": "ZID",
    "logo": "https://repre.ceskyflorbal.cz/imgmin/data/fis/document/clubs_1026_logo-936106095.png/w32h32ft1651678846.png",
    "nas": false,
-   "zapasy": 8,
-   "vyhry": 7,
+   "zapasy": 9,
+   "vyhry": 8,
    "vyhry_p": 1,
    "prohry_p": 0,
    "prohry": 0,
-   "body": 23,
-   "branky_vstrelene": 80,
-   "branky_obdrzene": 34,
-   "rozdil": 46
+   "body": 26,
+   "branky_vstrelene": 93,
+   "branky_obdrzene": 35,
+   "rozdil": 58
   },
   {
    "poradi": 2,
+   "nazev": "Orel Dolní Bojanovice + Břeclav",
+   "kratky": "Bojanovice",
+   "zkratka": "BOJ",
+   "logo": "https://repre.ceskyflorbal.cz/imgmin/data/fis/document/clubs_1064_logo-2391135857.png/w32h32ft1651678846.png",
+   "nas": false,
+   "zapasy": 10,
+   "vyhry": 6,
+   "vyhry_p": 0,
+   "prohry_p": 2,
+   "prohry": 2,
+   "body": 20,
+   "branky_vstrelene": 55,
+   "branky_obdrzene": 42,
+   "rozdil": 13
+  },
+  {
+   "poradi": 3,
    "nazev": "Shooters Beta Brno",
    "kratky": "Shooters Beta",
    "zkratka": "SHT",
@@ -36,23 +53,6 @@
    "branky_vstrelene": 59,
    "branky_obdrzene": 25,
    "rozdil": 34
-  },
-  {
-   "poradi": 3,
-   "nazev": "Orel Dolní Bojanovice + Břeclav",
-   "kratky": "Bojanovice",
-   "zkratka": "BOJ",
-   "logo": "https://repre.ceskyflorbal.cz/imgmin/data/fis/document/clubs_1064_logo-2391135857.png/w32h32ft1651678846.png",
-   "nas": false,
-   "zapasy": 9,
-   "vyhry": 5,
-   "vyhry_p": 0,
-   "prohry_p": 2,
-   "prohry": 2,
-   "body": 17,
-   "branky_vstrelene": 51,
-   "branky_obdrzene": 39,
-   "rozdil": 12
   },
   {
    "poradi": 4,
@@ -107,6 +107,23 @@
   },
   {
    "poradi": 7,
+   "nazev": "Sokol Brno I EMKOCase GulliversB",
+   "kratky": "Gullivers",
+   "zkratka": "GUL",
+   "logo": "https://repre.ceskyflorbal.cz/imgmin/data/fis/document/clubs_310_logo-3020095640.png/w32h32ft1665906474.png",
+   "nas": false,
+   "zapasy": 10,
+   "vyhry": 4,
+   "vyhry_p": 0,
+   "prohry_p": 0,
+   "prohry": 6,
+   "body": 12,
+   "branky_vstrelene": 41,
+   "branky_obdrzene": 61,
+   "rozdil": -20
+  },
+  {
+   "poradi": 8,
    "nazev": "TROOPERS Delta",
    "kratky": "Troopers",
    "zkratka": "TRP",
@@ -123,38 +140,21 @@
    "rozdil": -8
   },
   {
-   "poradi": 8,
+   "poradi": 9,
    "nazev": "FbC Panthers Pohořelice",
    "kratky": "Pohořelice",
    "zkratka": "POH",
    "logo": "https://repre.ceskyflorbal.cz/imgmin/data/fis/document/clubs_1118_logo-1243641303.png/w32h32ft1651678847.png",
    "nas": false,
-   "zapasy": 9,
+   "zapasy": 10,
    "vyhry": 3,
    "vyhry_p": 0,
    "prohry_p": 0,
-   "prohry": 6,
+   "prohry": 7,
    "body": 9,
-   "branky_vstrelene": 51,
-   "branky_obdrzene": 59,
-   "rozdil": -8
-  },
-  {
-   "poradi": 9,
-   "nazev": "Sokol Brno I EMKOCase GulliversB",
-   "kratky": "Gullivers",
-   "zkratka": "GUL",
-   "logo": "https://repre.ceskyflorbal.cz/imgmin/data/fis/document/clubs_310_logo-3020095640.png/w32h32ft1665906474.png",
-   "nas": false,
-   "zapasy": 9,
-   "vyhry": 3,
-   "vyhry_p": 0,
-   "prohry_p": 0,
-   "prohry": 6,
-   "body": 9,
-   "branky_vstrelene": 34,
-   "branky_obdrzene": 57,
-   "rozdil": -23
+   "branky_vstrelene": 54,
+   "branky_obdrzene": 63,
+   "rozdil": -9
   },
   {
    "poradi": 10,
@@ -163,15 +163,15 @@
    "zkratka": "LTC",
    "logo": "https://repre.ceskyflorbal.cz/imgmin/data/fis/document/clubs_451_logo-2340043878.png/w32h32ft1651678841.png",
    "nas": false,
-   "zapasy": 9,
+   "zapasy": 10,
    "vyhry": 2,
    "vyhry_p": 0,
    "prohry_p": 0,
-   "prohry": 7,
+   "prohry": 8,
    "body": 6,
-   "branky_vstrelene": 28,
-   "branky_obdrzene": 58,
-   "rozdil": -30
+   "branky_vstrelene": 29,
+   "branky_obdrzene": 71,
+   "rozdil": -42
   },
   {
    "poradi": 11,
@@ -180,15 +180,15 @@
    "zkratka": "VUT",
    "logo": "https://repre.ceskyflorbal.cz/imgmin/data/fis/document/clubs_154_logo-4035368671.png/w32h32ft1651678840.png",
    "nas": false,
-   "zapasy": 6,
+   "zapasy": 7,
    "vyhry": 0,
    "vyhry_p": 0,
    "prohry_p": 0,
-   "prohry": 6,
+   "prohry": 7,
    "body": 0,
-   "branky_vstrelene": 10,
-   "branky_obdrzene": 37,
-   "rozdil": -27
+   "branky_vstrelene": 14,
+   "branky_obdrzene": 44,
+   "rozdil": -30
   }
  ]
 }
