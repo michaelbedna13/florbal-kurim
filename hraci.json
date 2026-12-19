@@ -1,17 +1,29 @@
 {
- "aktualizovano": "2026-12-18T15:00+01:00",
+ "aktualizovano": "2026-12-19T12:00+01:00",
  "odkaz": "https://repre.ceskyflorbal.cz/team/detail/statistics/44265",
  "hraci": [
   {
    "jmeno": "Jáchym Navrátil",
    "klic": "jachym navratil",
    "post": "",
-   "zapasy": 8,
-   "branky": 10,
+   "zapasy": 9,
+   "branky": 11,
    "asistence": 9,
-   "body": 19,
+   "body": 20,
    "trestne": 0,
-   "strely": 10,
+   "strely": 13,
+   "plusminus": 0
+  },
+  {
+   "jmeno": "Vojtěch Bednář",
+   "klic": "bednar vojtech",
+   "post": "",
+   "zapasy": 7,
+   "branky": 6,
+   "asistence": 6,
+   "body": 12,
+   "trestne": 0,
+   "strely": 6,
    "plusminus": 0
   },
   {
@@ -24,18 +36,6 @@
    "body": 11,
    "trestne": 0,
    "strely": 9,
-   "plusminus": 0
-  },
-  {
-   "jmeno": "Vojtěch Bednář",
-   "klic": "bednar vojtech",
-   "post": "",
-   "zapasy": 6,
-   "branky": 6,
-   "asistence": 5,
-   "body": 11,
-   "trestne": 0,
-   "strely": 6,
    "plusminus": 0
   },
   {
@@ -54,19 +54,31 @@
    "jmeno": "Kryštof Roubal",
    "klic": "krystof roubal",
    "post": "",
-   "zapasy": 5,
-   "branky": 4,
+   "zapasy": 6,
+   "branky": 5,
    "asistence": 1,
-   "body": 5,
+   "body": 6,
    "trestne": 2,
-   "strely": 4,
+   "strely": 5,
+   "plusminus": 0
+  },
+  {
+   "jmeno": "Jan Bednář",
+   "klic": "bednar jan",
+   "post": "",
+   "zapasy": 9,
+   "branky": 1,
+   "asistence": 4,
+   "body": 5,
+   "trestne": 12,
+   "strely": 1,
    "plusminus": 0
   },
   {
    "jmeno": "Michal Šoustar",
    "klic": "michal soustar",
    "post": "",
-   "zapasy": 8,
+   "zapasy": 9,
    "branky": 1,
    "asistence": 2,
    "body": 3,
@@ -78,7 +90,7 @@
    "jmeno": "Šimon Tománek",
    "klic": "simon tomanek",
    "post": "O",
-   "zapasy": 8,
+   "zapasy": 9,
    "branky": 1,
    "asistence": 2,
    "body": 3,
@@ -87,10 +99,22 @@
    "plusminus": 0
   },
   {
+   "jmeno": "Michael Bednář",
+   "klic": "bednar michael",
+   "post": "",
+   "zapasy": 9,
+   "branky": 2,
+   "asistence": 0,
+   "body": 2,
+   "trestne": 0,
+   "strely": 4,
+   "plusminus": 0
+  },
+  {
    "jmeno": "Adam Vlasák",
    "klic": "adam vlasak",
    "post": "",
-   "zapasy": 6,
+   "zapasy": 7,
    "branky": 1,
    "asistence": 1,
    "body": 2,
@@ -99,27 +123,15 @@
    "plusminus": 0
   },
   {
-   "jmeno": "Jan Bednář",
-   "klic": "bednar jan",
+   "jmeno": "Václav Bednář",
+   "klic": "bednar vaclav",
    "post": "",
-   "zapasy": 8,
-   "branky": 0,
-   "asistence": 2,
-   "body": 2,
-   "trestne": 12,
-   "strely": 0,
-   "plusminus": 0
-  },
-  {
-   "jmeno": "Michael Bednář",
-   "klic": "bednar michael",
-   "post": "",
-   "zapasy": 8,
+   "zapasy": 3,
    "branky": 1,
-   "asistence": 0,
-   "body": 1,
-   "trestne": 0,
-   "strely": 2,
+   "asistence": 1,
+   "body": 2,
+   "trestne": 2,
+   "strely": 1,
    "plusminus": 0
   },
   {
@@ -135,22 +147,10 @@
    "plusminus": 0
   },
   {
-   "jmeno": "Tomáš Sklář",
-   "klic": "sklar tomas",
+   "jmeno": "Daniel Pyšný",
+   "klic": "daniel pysny",
    "post": "",
-   "zapasy": 2,
-   "branky": 0,
-   "asistence": 1,
-   "body": 1,
-   "trestne": 0,
-   "strely": 0,
-   "plusminus": 0
-  },
-  {
-   "jmeno": "Václav Bednář",
-   "klic": "bednar vaclav",
-   "post": "",
-   "zapasy": 2,
+   "zapasy": 3,
    "branky": 0,
    "asistence": 1,
    "body": 1,
@@ -159,13 +159,13 @@
    "plusminus": 0
   },
   {
-   "jmeno": "Daniel Pyšný",
-   "klic": "daniel pysny",
+   "jmeno": "Tomáš Sklář",
+   "klic": "sklar tomas",
    "post": "",
    "zapasy": 2,
    "branky": 0,
-   "asistence": 0,
-   "body": 0,
+   "asistence": 1,
+   "body": 1,
    "trestne": 0,
    "strely": 0,
    "plusminus": 0
@@ -186,7 +186,7 @@
    "jmeno": "Roman Klepárník",
    "klic": "kleparnik roman",
    "post": "",
-   "zapasy": 8,
+   "zapasy": 9,
    "branky": 0,
    "asistence": 0,
    "body": 0,
@@ -210,11 +210,11 @@
   {
    "jmeno": "Michal Ščasný",
    "klic": "michal scasny",
-   "zapasy": 2,
-   "odchytane": 2,
-   "minuty": 54.7,
-   "obdrzene": 4,
-   "prumer_obdrzenych": 3.3,
+   "zapasy": 3,
+   "odchytane": 3,
+   "minuty": 99.7,
+   "obdrzene": 9,
+   "prumer_obdrzenych": 4.1,
    "cista_konta": 0,
    "vyhry": 1
   }
