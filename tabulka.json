@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-19T15:00+01:00",
+ "aktualizovano": "2026-12-20T12:00+01:00",
  "soutez": "Jihomoravská liga mužů",
  "odkaz": "https://repre.ceskyflorbal.cz/competition/detail/overview/6JM6?divisionId=5598&competitionFisId=4653",
  "tymy": [
@@ -10,15 +10,15 @@
    "zkratka": "ZID",
    "logo": "https://repre.ceskyflorbal.cz/imgmin/data/fis/document/clubs_1026_logo-936106095.png/w32h32ft1651678846.png",
    "nas": false,
-   "zapasy": 11,
-   "vyhry": 10,
+   "zapasy": 12,
+   "vyhry": 11,
    "vyhry_p": 1,
    "prohry_p": 0,
    "prohry": 0,
-   "body": 32,
-   "branky_vstrelene": 109,
+   "body": 35,
+   "branky_vstrelene": 115,
    "branky_obdrzene": 41,
-   "rozdil": 68
+   "rozdil": 74
   },
   {
    "poradi": 2,
@@ -27,15 +27,15 @@
    "zkratka": "SHT",
    "logo": "https://repre.ceskyflorbal.cz/imgmin/data/fis/document/clubs_1114_logo-3413214422.png/w32h32ft1654035612.png",
    "nas": false,
-   "zapasy": 11,
+   "zapasy": 12,
    "vyhry": 8,
    "vyhry_p": 0,
    "prohry_p": 1,
-   "prohry": 2,
+   "prohry": 3,
    "body": 25,
    "branky_vstrelene": 69,
-   "branky_obdrzene": 31,
-   "rozdil": 38
+   "branky_obdrzene": 37,
+   "rozdil": 32
   },
   {
    "poradi": 3,
@@ -44,15 +44,15 @@
    "zkratka": "BOJ",
    "logo": "https://repre.ceskyflorbal.cz/imgmin/data/fis/document/clubs_1064_logo-2391135857.png/w32h32ft1651678846.png",
    "nas": false,
-   "zapasy": 11,
-   "vyhry": 6,
+   "zapasy": 12,
+   "vyhry": 7,
    "vyhry_p": 0,
    "prohry_p": 3,
    "prohry": 2,
-   "body": 21,
-   "branky_vstrelene": 62,
-   "branky_obdrzene": 50,
-   "rozdil": 12
+   "body": 24,
+   "branky_vstrelene": 68,
+   "branky_obdrzene": 55,
+   "rozdil": 13
   },
   {
    "poradi": 4,
@@ -107,23 +107,40 @@
   },
   {
    "poradi": 7,
+   "nazev": "TROOPERS Delta",
+   "kratky": "Troopers",
+   "zkratka": "TRP",
+   "logo": "https://repre.ceskyflorbal.cz/imgmin/data/fis/document/clubs_1101_logo-616742187.png/w32h32ft1787651218.png",
+   "nas": false,
+   "zapasy": 10,
+   "vyhry": 3,
+   "vyhry_p": 2,
+   "prohry_p": 0,
+   "prohry": 5,
+   "body": 13,
+   "branky_vstrelene": 38,
+   "branky_obdrzene": 47,
+   "rozdil": -9
+  },
+  {
+   "poradi": 8,
    "nazev": "Aligators F.A.T.R. Dubňany C",
    "kratky": "Aligators",
    "zkratka": "ALG",
    "logo": "https://repre.ceskyflorbal.cz/imgmin/data/fis/document/clubs_739_logo-1867771649.png/w32h32ft1745568060.png",
    "nas": false,
-   "zapasy": 9,
+   "zapasy": 10,
    "vyhry": 4,
    "vyhry_p": 0,
    "prohry_p": 0,
-   "prohry": 5,
+   "prohry": 6,
    "body": 12,
-   "branky_vstrelene": 46,
-   "branky_obdrzene": 55,
-   "rozdil": -9
+   "branky_vstrelene": 51,
+   "branky_obdrzene": 61,
+   "rozdil": -10
   },
   {
-   "poradi": 8,
+   "poradi": 9,
    "nazev": "Sokol Brno I EMKOCase GulliversB",
    "kratky": "Gullivers",
    "zkratka": "GUL",
@@ -140,38 +157,21 @@
    "rozdil": -20
   },
   {
-   "poradi": 9,
-   "nazev": "TROOPERS Delta",
-   "kratky": "Troopers",
-   "zkratka": "TRP",
-   "logo": "https://repre.ceskyflorbal.cz/imgmin/data/fis/document/clubs_1101_logo-616742187.png/w32h32ft1787651218.png",
-   "nas": false,
-   "zapasy": 8,
-   "vyhry": 2,
-   "vyhry_p": 2,
-   "prohry_p": 0,
-   "prohry": 4,
-   "body": 10,
-   "branky_vstrelene": 30,
-   "branky_obdrzene": 42,
-   "rozdil": -12
-  },
-  {
    "poradi": 10,
    "nazev": "TJ SOKOL LETOVICE",
    "kratky": "Letovice",
    "zkratka": "LTC",
    "logo": "https://repre.ceskyflorbal.cz/imgmin/data/fis/document/clubs_451_logo-2340043878.png/w32h32ft1651678841.png",
    "nas": false,
-   "zapasy": 11,
-   "vyhry": 2,
+   "zapasy": 12,
+   "vyhry": 3,
    "vyhry_p": 0,
    "prohry_p": 0,
    "prohry": 9,
-   "body": 6,
-   "branky_vstrelene": 31,
-   "branky_obdrzene": 76,
-   "rozdil": -45
+   "body": 9,
+   "branky_vstrelene": 36,
+   "branky_obdrzene": 80,
+   "rozdil": -44
   },
   {
    "poradi": 11,
@@ -180,15 +180,15 @@
    "zkratka": "VUT",
    "logo": "https://repre.ceskyflorbal.cz/imgmin/data/fis/document/clubs_154_logo-4035368671.png/w32h32ft1651678840.png",
    "nas": false,
-   "zapasy": 9,
+   "zapasy": 10,
    "vyhry": 0,
    "vyhry_p": 0,
    "prohry_p": 0,
-   "prohry": 9,
+   "prohry": 10,
    "body": 0,
    "branky_vstrelene": 21,
-   "branky_obdrzene": 58,
-   "rozdil": -37
+   "branky_obdrzene": 62,
+   "rozdil": -41
   }
  ]
 }
