@@ -1898,11 +1898,26 @@ async function odhlasit(){
    NAČTENÍ DAT
    ============================================================ */
 
+/* Supabase vrátí na jeden dotaz nejvýš tisíc řádků a o zbytku mlčí.
+   Přihlášek za sezónu přibude víc, tak je bereme po částech, dokud nejsou všechny. */
+async function nactiPrihlasky(){
+  const radky = [];
+  for(;;){
+    const {data, error, count} = await db.from('prihlasky')
+      .select('*', {count:'exact'})
+      .order('udalost_id').order('hrac_id')
+      .range(radky.length, radky.length + 999);
+    if(error) return {data:null, error};
+    radky.push(...data);
+    if(!data.length || radky.length >= count) return {data:radky, error:null};
+  }
+}
+
 async function nactiVse(){
   const [profily, udalosti, prihlasky, hlasky, nastaveni, hoste, hlasovani, hvezdy, sestava] = await Promise.all([
     db.from('profily').select('*').order('jmeno'),
     db.from('udalosti').select('*').order('zacatek'),
-    db.from('prihlasky').select('*'),
+    nactiPrihlasky(),
     db.from('hlasky').select('*'),
     db.from('nastaveni').select('*'),
     db.from('hoste').select('*').order('vytvoreno'),
@@ -2057,9 +2072,10 @@ function pripojRealtime(){
   if(kanal) return;
   kanal = db.channel('klub')
     .on('postgres_changes', {event:'*', schema:'public', table:'prihlasky'}, async ()=>{
-      const {data} = await db.from('prihlasky').select('*');
+      const {data, error} = await nactiPrihlasky();
+      if(error) return;                   // radši starší stav než prázdný
       stav.prihlasky={};
-      (data||[]).forEach(p=>{
+      data.forEach(p=>{
         (stav.prihlasky[p.udalost_id]=stav.prihlasky[p.udalost_id]||{})[p.hrac_id]=p;
       });
       prekresli();
