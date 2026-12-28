@@ -304,7 +304,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
 .typ-prepinac button.aktivni{background:var(--nebeska);color:#06121F;border-color:var(--nebeska);font-weight:600}
 .tlacitko-hlavni{
   width:100%;border-radius:16px;padding:16px;font-family:'Chakra Petch',sans-serif;
-  font-weight:700;font-size:15px;color:#06121F;background:var(--nebeska);
+  font-weight:700;font-size:15px;color:#06121F;background:var(--nebeska);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;-webkit-tap-highlight-color:transparent;
   box-shadow:0 16px 30px -18px rgba(124,182,224,.8);
 }
 .tlacitko-hlavni:active{transform:scale(.99)}
@@ -877,70 +878,94 @@ button.post-hrac:active{color:var(--bila)}
 
 /* celoobrazovková vrstva s hlasováním */
 .hlasovani{
-  position:fixed;inset:0;z-index:82;display:none;flex-direction:column;
-  max-width:440px;margin:0 auto;padding-top:env(safe-area-inset-top);
-  background:
-    radial-gradient(ellipse at 50% 46%,rgba(45,105,155,.22),transparent 46%),
-    linear-gradient(180deg,#101A2B 0,#0A101A 300px,var(--cerna) 620px);
+  position:fixed;inset:0;z-index:82;display:none;flex-direction:column;overflow:hidden;
+  max-width:440px;margin:0 auto;
+  padding-top:env(safe-area-inset-top);padding-bottom:calc(16px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,#12243C 0,#0C1626 46%,var(--cerna) 100%);
 }
 .hlasovani.otevreno{display:flex}
-.hl-hlava{display:flex;align-items:center;gap:12px;padding:14px 16px 8px}
-.hl-hlava h2{margin:0;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:19px;flex:1}
+.hl-hlava{display:flex;align-items:flex-start;gap:12px;padding:14px 16px 0}
+.hl-hlava h2{margin:0;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:21px;line-height:1.2}
+.hl-hlava > div{flex:1;min-width:0}
+.hl-podtitul{color:var(--bila-38);font-size:13px;margin-top:3px}
 .hl-zavrit{
-  width:34px;height:34px;border-radius:50%;flex:none;background:rgba(255,255,255,.07);
+  width:44px;height:44px;margin:-6px -6px 0 0;border-radius:50%;flex:none;background:rgba(255,255,255,.07);
   border:1px solid var(--linka);display:grid;place-items:center;font-size:17px;color:var(--bila-60);
 }
-.hl-podtitul{padding:0 16px;color:var(--bila-38);font-size:13px;margin:-4px 0 10px}
-.hl-zapasy{display:flex;gap:22px;padding:0 16px 2px;justify-content:center}
-.hl-zapasy button{
-  position:relative;background:none;border:none;padding:6px 2px 10px;
-  color:var(--bila-18);text-align:center;
-}
-.hl-zapasy .hl-kdo2{display:block;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:15px;line-height:1.15}
-.hl-zapasy .hl-stav{display:block;font-size:10.5px;font-weight:500;margin-top:2px;opacity:.9}
-.hl-zapasy button.aktivni{color:var(--bila)}
-.hl-zapasy button.aktivni:after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;
-  background:var(--nebeska);
-}
-.hl-zapasy button.hotovo .hl-stav{color:var(--jdu)}
+.hl-zapasy{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin:14px 16px 0;
+  padding:4px;border-radius:16px;background:rgba(6,8,12,.45);border:1px solid var(--linka)}
+.hl-zapasy button{padding:9px 8px;border-radius:12px;color:var(--bila-38);text-align:center;min-width:0}
+.hl-zapasy .hl-kdo2{display:block;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:15px;line-height:1.2;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hl-zapasy .hl-stav{display:block;font-size:11.5px;font-weight:500;margin-top:2px}
+.hl-zapasy button.aktivni{color:var(--bila);background:rgba(124,182,224,.18)}
+.hl-zapasy button.hotovo .hl-stav{color:#67CBA4}
 
-.hl-stred{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.hl-stred{flex:1;min-height:0;display:flex;flex-direction:column}
 .hl-scena{
-  position:relative;flex:none;overflow:hidden;
-  touch-action:none;user-select:none;-webkit-user-select:none;
+  position:relative;flex:1;min-height:0;overflow:hidden;margin-top:8px;
+  touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
+}
+.hl-scena:active{cursor:grabbing}
+/* číslo z dresu za vybraným hráčem */
+.hl-cislo-pozadi{
+  position:absolute;left:0;right:0;top:14px;text-align:center;pointer-events:none;
+  font-family:'Chakra Petch',sans-serif;font-weight:700;letter-spacing:-.05em;line-height:.8;
+  font-size:var(--hl-pismo,260px);color:var(--nebeska);opacity:.30;
+  -webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 98%);
+          mask-image:linear-gradient(180deg,#000 40%,transparent 98%);
 }
 .hl-kruh{position:absolute;left:50%;top:0;width:0;height:100%}
 .hl-karta{
   position:absolute;left:0;top:0;height:100%;
   width:var(--hl-kw);margin-left:calc(var(--hl-kw) / -2);
-  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;
+  display:flex;align-items:flex-end;transform-origin:50% 100%;
   will-change:transform,opacity;
 }
 .hl-karta img{width:100%;height:auto;display:block;pointer-events:none}
-.hl-popis{
-  display:flex;align-items:baseline;justify-content:center;gap:7px;
-  font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:15px;line-height:1.1;
-  max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+.hl-sipka{
+  display:none;position:absolute;top:50%;z-index:1100;width:48px;height:48px;margin-top:-24px;border-radius:50%;
+  background:rgba(12,17,25,.7);border:1px solid var(--linka);color:var(--bila);font-size:20px;
 }
-.hl-popis b{font-weight:700;font-size:13.5px;color:var(--nebeska)}
+.hl-sipka.vlevo{left:24px}
+.hl-sipka.vpravo{right:24px}
+.hl-sipka:hover{border-color:var(--nebeska)}
+@media (hover:hover) and (pointer:fine){.hl-sipka{display:grid;place-items:center}}
 
-.hl-spodek{flex:none;padding:14px 16px calc(14px + env(safe-area-inset-bottom));text-align:center}
-.hl-otazka{min-height:34px;display:flex;align-items:center;justify-content:center;
-  font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:15px;color:var(--bila-60);margin-bottom:8px}
+.hl-spodek{flex:none;padding:0 16px;text-align:center}
+.hl-vybrany{
+  font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:25px;line-height:1.15;letter-spacing:-.01em;
+  margin:0;padding:14px 0 14px;border-top:1px solid rgba(124,182,224,.28);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.hl-cisla{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:14px}
+.hl-cisla button{
+  width:calc((100% - (var(--hl-sloupcu,8) - 1) * 6px) / var(--hl-sloupcu,8));height:42px;border-radius:11px;padding:0;
+  background:rgba(255,255,255,.05);border:1px solid var(--linka);color:var(--bila-60);
+  font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:15px;
+  -webkit-tap-highlight-color:transparent;
+}
+.hl-cisla button.aktivni{background:rgba(124,182,224,.24);border-color:var(--nebeska);color:var(--bila)}
+.tlacitko-hlavni:disabled{opacity:.55;box-shadow:none;cursor:default}
+
 .hl-hotovo{
   flex:1;min-height:0;display:none;flex-direction:column;align-items:center;
-  justify-content:center;text-align:center;padding:0 32px;gap:14px;
+  justify-content:flex-end;text-align:center;padding:0 16px;
 }
 .hlasovani.odeslano .hl-stred{display:none}
 .hlasovani.odeslano .hl-hotovo{display:flex}
-.hl-fajfka{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;
-  background:rgba(67,183,140,.14);border:1px solid rgba(67,183,140,.4);
-  color:var(--jdu);font-size:30px;font-family:'Chakra Petch',sans-serif}
-.hl-hotovo h3{margin:0;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:20px}
-.hl-hotovo p{margin:0;color:var(--bila-38);font-size:14px;max-width:27ch;line-height:1.5}
-.hl-zmena{margin-top:2px;color:var(--nebeska);font-size:13px;font-weight:600;
-  border-bottom:1px solid rgba(124,182,224,.35);padding-bottom:1px}
+.hl-komu{flex:1;min-height:0;align-self:stretch;position:relative;display:flex;align-items:flex-end;justify-content:center;
+  border-bottom:1px solid rgba(124,182,224,.28)}
+.hl-komu img{position:relative;max-height:min(330px,100%);max-width:78%;object-fit:contain;object-position:bottom;display:block}
+.hl-komu[hidden]{display:none}
+.hl-ulozeno{display:flex;align-items:center;gap:7px;margin-top:18px;color:#67CBA4;font-size:14px;font-weight:600}
+.hl-hotovo h3{margin:3px 0 0;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:25px;letter-spacing:-.01em;line-height:1.15}
+.hl-hotovo p{margin:8px 0 20px;color:var(--bila-60);font-size:14px;max-width:32ch;line-height:1.5;text-wrap:balance}
+.hl-hotovo.bez-hlasu{justify-content:center}
+.hl-zmena{margin-top:4px;min-height:44px;padding:0 16px;color:var(--nebeska);font-size:14px;font-weight:600}
+.hlasovani.prave-odeslano .hl-komu img{animation:hlPotvrzeni .42s cubic-bezier(.2,.8,.3,1)}
+@keyframes hlPotvrzeni{0%{transform:translateY(0)}35%{transform:translateY(-18px)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.hlasovani.prave-odeslano .hl-komu img{animation:none}}
 
 /* číslo dresu ve Správě */
 .hrac-cislo{
@@ -1120,6 +1145,114 @@ button.post-hrac:active{color:var(--bila)}
 .udaj:first-child{border-top:none}
 .udaj .popisek-u{color:var(--bila-38);font-size:12.5px}
 .udaj .hodnota{margin-left:auto;font-weight:500}
+
+/* ============================================================
+   POČÍTAČ: od 900 px se obsah rozloží do sloupců,
+   navigace jde nahoru a detail se otevírá z boku
+   ============================================================ */
+.nav-popis{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.obrazovka > .blok:first-child > .nadpis-sekce:first-child{margin-top:4px}
+.navbar .jen-pc{display:none!important}
+
+@media (hover:hover) and (pointer:fine){
+  .vyzva:hover,.hl-vyzva:hover,.zapas-tydne.samostatny:hover{border-color:rgba(124,182,224,.45)}
+  .nejblizsi{cursor:pointer}
+  .volba button:not(.zvoleno):hover{background:rgba(255,255,255,.18)}
+  .volba.tmava button:not(.zvoleno):hover{background:rgba(255,255,255,.10)}
+  .filtry button:not(.aktivni):hover,.typ-prepinac button:not(.aktivni):hover,
+  .tlacitko-vedlejsi:hover{color:var(--bila);border-color:rgba(124,182,224,.35)}
+  .tlacitko-hlavni:not(:disabled):hover{background:#92C5EA}
+  .hl-cisla button:hover{color:var(--bila);border-color:rgba(124,182,224,.5)}
+}
+
+@media (min-width:900px){
+  html{scrollbar-gutter:stable;scrollbar-color:#2A3A50 transparent}
+  body{padding:0}
+  .app{max-width:1232px;min-height:100vh;padding-bottom:64px}
+  .hlavicka{padding:20px 32px 28px;min-height:96px}
+  .obrazovka{padding:0 32px}
+  .blok > .nadpis-sekce:first-child,
+  .obrazovka > .blok:first-child > .nadpis-sekce:first-child{margin-top:0}
+  .nadpis-sekce{font-size:17px}
+
+  /* navigace nahoře, s popisky */
+  .navbar{top:20px;bottom:auto;max-width:none;padding:0}
+  .navbar-sklo{padding:6px;gap:2px}
+  .navbar button{width:auto;height:44px;padding:0 20px;gap:9px;font-size:14.5px;font-weight:600;white-space:nowrap}
+  .navbar button:hover{color:var(--bila)}
+  .navbar .ikona{width:19px;height:19px}
+  .navbar .jen-pc.videt{display:flex!important}
+  .nav-popis{position:static;width:auto;height:auto;clip-path:none;overflow:visible}
+  .navbar .bubl{position:static;min-width:19px;height:19px;font-size:11px;box-shadow:none}
+  body.detail-otevren .navbar{opacity:1}
+  .toast{bottom:32px;max-width:480px}
+  .menu{top:76px;right:max(32px,calc((100vw - 1232px) / 2 + 32px))}
+
+  /* Přehled */
+  #o-dnes.aktivni{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px 32px;align-items:start}
+  #o-dnes .blok-tym{grid-column:1 / -1;grid-row:2}
+  #o-dnes .nejblizsi{padding:30px 32px}
+  #o-dnes .kdy{font-size:36px}
+  .dlazdice{grid-template-columns:repeat(4,1fr)}
+  .pas-karet{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;
+    overflow:visible;margin:0;padding:0}
+  .karta-hrace{width:auto;transform:none!important;filter:none!important}
+  .prepinac-skupin button{padding:8px 14px;font-size:13px}
+
+  /* Události */
+  .filtry{margin-bottom:22px}
+  .seznam{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+  .seznam .udalost{margin-bottom:0}
+  .seznam > .karta{grid-column:1 / -1}
+
+  /* Statistiky */
+  #o-statistiky.aktivni{display:grid;grid-template-columns:1fr 1fr;gap:36px 24px;align-items:start}
+  #o-statistiky .blok-sezona{grid-column:1 / -1}
+
+  /* Správa */
+  #o-admin.aktivni{display:block;columns:2;column-gap:32px}
+  #o-admin .blok{break-inside:avoid;margin-bottom:32px}
+
+  /* Moje údaje */
+  #o-profil.aktivni{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+  #o-profil .dlazdice{grid-template-columns:1fr 1fr}
+  #o-profil .blok-ucet{margin-top:0!important;grid-column:1;display:flex;gap:10px}
+  #o-profil .blok-ucet button{margin-top:0}
+
+  /* detail události jako panel zprava, seznam zůstává vidět */
+  .plachta{align-items:stretch;justify-content:flex-end;background:rgba(3,5,9,.6);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .plachta-obsah{max-width:540px;max-height:none;border-radius:28px 0 0 28px;
+    border-top:none;border-left:1px solid var(--linka);animation-name:prijedZprava}
+  @keyframes prijedZprava{from{transform:translateX(100%)}to{transform:none}}
+  .uchyt-plocha{display:none}
+  .detail-hlava{padding:30px 28px 22px}
+  .detail-telo{padding:0 24px 36px}
+  .zavrit-detail{top:22px;right:22px;width:44px;height:44px}
+
+  /* výběr hráče do sestavy uprostřed, ne odspodu */
+  .vyber-hrace{align-items:center}
+  .vyber-obsah{border-radius:28px;border:1px solid var(--linka);animation-name:naskoc}
+
+  /* hlasování jako okno */
+  .hlasovani{
+    max-width:720px;max-height:min(820px,calc(100vh - 48px));margin:auto;padding-bottom:28px;
+    border-radius:28px;border:1px solid rgba(124,182,224,.2);
+    box-shadow:0 0 0 100vmax rgba(3,5,9,.78);
+  }
+  .hl-hlava{padding:26px 32px 0}
+  .hl-zapasy{margin:18px 32px 0}
+  .hl-spodek,.hl-hotovo{padding:0 32px}
+  .hl-cisla{max-width:460px;margin-left:auto;margin-right:auto}
+  .hl-spodek .tlacitko-hlavni,.hl-hotovo .tlacitko-hlavni{max-width:380px}
+}
+@media (min-width:900px) and (max-width:1079px){
+  .navbar button{padding:0 12px;gap:7px;font-size:14px}
+  #o-dnes.aktivni{grid-template-columns:minmax(0,1fr) 340px;gap:36px 24px}
+}
+@media (min-width:1180px){
+  #o-statistiky.aktivni{grid-template-columns:1fr 1fr 1fr}
+}
+@media (min-width:900px) and (prefers-reduced-motion:reduce){.vyber-obsah{animation:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1194,6 +1327,7 @@ button.post-hrac:active{color:var(--bila)}
 
   <!-- ============ DNES ============ -->
   <section class="obrazovka aktivni" id="o-dnes">
+    <div class="blok blok-hlavni">
     <button class="vyzva" id="vyzva" onclick="prepni('udalosti')">
       <b id="vyzva-pocet">3</b>
       <span class="text">
@@ -1208,7 +1342,9 @@ button.post-hrac:active{color:var(--bila)}
 
     <div class="nadpis-sekce">Tvoje sezóna</div>
     <div class="dlazdice" id="dlazdice"></div>
+    </div>
 
+    <div class="blok blok-tym">
     <div class="nadpis-sekce soupiska-hlava">
       Tým
       <span class="prepinac-skupin" id="prepinacSkupin">
@@ -1217,9 +1353,12 @@ button.post-hrac:active{color:var(--bila)}
       </span>
     </div>
     <div class="pas-karet" id="soupiska"></div>
+    </div>
 
+    <div class="blok">
     <div class="nadpis-sekce">Tabulka soutěže</div>
     <div class="karta karta-soutez" style="padding:16px 14px"></div>
+    </div>
   </section>
 
   <!-- ============ UDÁLOSTI ============ -->
@@ -1237,23 +1376,32 @@ button.post-hrac:active{color:var(--bila)}
 
   <!-- ============ STATISTIKY ============ -->
   <section class="obrazovka" id="o-statistiky">
+    <div class="blok blok-sezona">
     <div class="nadpis-sekce">Tvoje sezóna</div>
     <div class="dlazdice" id="dlazdice2"></div>
+    </div>
 
+    <div class="blok">
     <div class="nadpis-sekce">Tabulka soutěže</div>
     <div class="karta karta-soutez" style="padding:16px 14px"></div>
+    </div>
 
+    <div class="blok">
     <div class="nadpis-sekce">Kanadské bodování</div>
     <div class="karta" id="kanadskeBodovani" style="padding:16px 14px"></div>
+    </div>
 
+    <div class="blok">
     <div class="nadpis-sekce">Tým podle účasti</div>
     <div class="karta" style="padding:18px 20px">
       <table class="tabulka" id="tabulka-tymu"></table>
+    </div>
     </div>
   </section>
 
   <!-- ============ SPRÁVA ============ -->
   <section class="obrazovka" id="o-admin">
+    <div class="blok">
     <div class="nadpis-sekce">Nová událost</div>
     <div class="karta" style="padding:20px">
       <div class="typ-prepinac" id="typ-prepinac">
@@ -1286,7 +1434,9 @@ button.post-hrac:active{color:var(--bila)}
       <button class="tlacitko-hlavni" onclick="zalozUdalost()">Založit událost</button>
       <button class="tlacitko-vedlejsi" onclick="prepni('udalosti')">Zobrazit všechny události</button>
     </div>
+    </div>
 
+    <div class="blok">
     <div class="nadpis-sekce">Uzávěrky <span class="kolik">dokdy se dá odpovědět</span></div>
     <div class="karta" style="padding:20px">
       <p style="font-size:12.5px;color:var(--bila-38);margin:0 0 16px;line-height:1.55">
@@ -1302,7 +1452,9 @@ button.post-hrac:active{color:var(--bila)}
       <div class="pole"><label>Trenéři</label><select id="u-trener"><option value="0">0:00</option><option value="1">1:00</option><option value="2">2:00</option><option value="3">3:00</option><option value="4">4:00</option><option value="5">5:00</option><option value="6">6:00</option><option value="7">7:00</option><option value="8">8:00</option><option value="9">9:00</option><option value="10">10:00</option><option value="11">11:00</option><option value="12">12:00</option><option value="13">13:00</option><option value="14">14:00</option><option value="15">15:00</option><option value="16">16:00</option><option value="17">17:00</option><option value="18">18:00</option><option value="19">19:00</option><option value="20">20:00</option><option value="21">21:00</option><option value="22">22:00</option><option value="23">23:00</option></select></div>
       <button class="tlacitko-hlavni" onclick="ulozUzaverky()">Uložit uzávěrky</button>
     </div>
+    </div>
 
+    <div class="blok">
     <div class="nadpis-sekce">Klubový kód <span class="kolik">pro registraci nových hráčů</span></div>
     <div class="karta" style="padding:20px">
       <p style="font-size:12.5px;color:var(--bila-38);margin:0 0 14px;line-height:1.55">
@@ -1313,7 +1465,9 @@ button.post-hrac:active{color:var(--bila)}
       <button class="tlacitko-hlavni" onclick="ulozKod()">Uložit kód</button>
       <button class="tlacitko-vedlejsi" onclick="zkopirujPozvanku()">Zkopírovat text do skupiny</button>
     </div>
+    </div>
 
+    <div class="blok">
     <div class="nadpis-sekce">Hlášky <span class="kolik">co appka napíše po odpovědi</span></div>
     <div class="karta" style="padding:20px">
       <p style="font-size:12.5px;color:var(--bila-38);margin:0 0 16px;line-height:1.55">
@@ -1327,30 +1481,41 @@ button.post-hrac:active{color:var(--bila)}
       <div class="pole"><label>Nejdu — v den akce</label><textarea id="h-nejdu_pozde" placeholder="Zatím prázdné"></textarea></div>
       <button class="tlacitko-hlavni" onclick="ulozHlasky()">Uložit hlášky</button>
     </div>
+    </div>
 
+    <div class="blok">
     <div class="nadpis-sekce">Kdo neodpověděl</div>
     <div class="karta" style="padding:6px 20px 14px" id="neodpovedeli"></div>
+    </div>
 
+    <div class="blok">
     <div class="nadpis-sekce">Hlasování o hráči zápasu <span class="kolik">uzavření</span></div>
     <div class="karta" style="padding:6px 20px 14px" id="spravaHlasovani"></div>
+    </div>
 
+    <div class="blok">
     <div class="nadpis-sekce">Hráči <span class="kolik">role, číslo dresu a přístup</span></div>
     <div class="karta" style="padding:6px 20px 16px" id="spravaHracu"></div>
+    </div>
   </section>
 
   <!-- ============ MŮJ ÚČET ============ -->
   <section class="obrazovka" id="o-profil">
+    <div class="blok">
     <div class="nadpis-sekce">Moje údaje</div>
     <div class="karta" style="padding:4px 20px 8px">
       <div class="udaj"><span class="popisek-u">Jméno</span><span class="hodnota" id="p-jmeno">—</span></div>
       <div class="udaj"><span class="popisek-u">E-mail</span><span class="hodnota" id="p-email">—</span></div>
       <div class="udaj"><span class="popisek-u">Role</span><span class="hodnota" id="p-role">—</span></div>
     </div>
+    </div>
 
+    <div class="blok">
     <div class="nadpis-sekce">Tvoje sezóna</div>
     <div class="dlazdice" id="dlazdice3"></div>
+    </div>
 
-    <div style="margin-top:26px">
+    <div class="blok-ucet" style="margin-top:26px">
       <button class="tlacitko-vedlejsi" onclick="zmenJmeno()" style="margin-top:0">Změnit jméno</button>
       <button class="tlacitko-vedlejsi" onclick="zmenHeslo()">Změnit heslo</button>
       <button class="tlacitko-vedlejsi" onclick="odhlasit()">Odhlásit se</button>
@@ -1362,17 +1527,25 @@ button.post-hrac:active{color:var(--bila)}
       <button class="aktivni" data-cil="dnes" onclick="prepni('dnes')">
         <svg class="ikona obrys" viewBox="0 0 24 24"><path d="M3.5 10.6 12 4l8.5 6.6V20a1 1 0 0 1-1 1h-4.7v-5.2a1 1 0 0 0-1-1h-3.6a1 1 0 0 0-1 1V21H4.5a1 1 0 0 1-1-1z"/></svg>
         <svg class="ikona plna" viewBox="0 0 24 24"><path d="M11.4 3.4a1 1 0 0 1 1.2 0l8.1 6.3c.2.2.3.4.3.7V20a1.5 1.5 0 0 1-1.5 1.5h-4.3v-5.3a1.5 1.5 0 0 0-1.5-1.5h-3.4a1.5 1.5 0 0 0-1.5 1.5v5.3H4.5A1.5 1.5 0 0 1 3 20v-9.6c0-.3.1-.5.3-.7z"/></svg>
+        <span class="nav-popis">Přehled</span>
       </button>
 
       <button data-cil="udalosti" onclick="prepni('udalosti')">
         <svg class="ikona obrys" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
         <svg class="ikona plna" viewBox="0 0 24 24"><path d="M8 2a1 1 0 0 1 1 1v1h6V3a1 1 0 1 1 2 0v1h1A3 3 0 0 1 21 7v1.5H3V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1z"/><path d="M3 10.5h18V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/></svg>
+        <span class="nav-popis">Události</span>
         <span class="bubl" id="bubl">3</span>
       </button>
 
       <button data-cil="statistiky" onclick="prepni('statistiky')">
         <svg class="ikona obrys" viewBox="0 0 24 24"><rect x="3" y="11" width="4.6" height="8.5" rx="1.5"/><rect x="9.7" y="4.5" width="4.6" height="15" rx="1.5"/><rect x="16.4" y="14" width="4.6" height="5.5" rx="1.5"/></svg>
         <svg class="ikona plna" viewBox="0 0 24 24"><rect x="3" y="11" width="4.6" height="8.5" rx="1.5"/><rect x="9.7" y="4.5" width="4.6" height="15" rx="1.5"/><rect x="16.4" y="14" width="4.6" height="5.5" rx="1.5"/></svg>
+        <span class="nav-popis">Statistiky</span>
+      </button>
+
+      <button class="jen-pc" id="nav-sprava" data-cil="admin" onclick="prepni('admin')">
+        <svg class="ikona" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        <span class="nav-popis">Správa</span>
       </button>
     </div>
   </nav>
@@ -1458,27 +1631,36 @@ button.post-hrac:active{color:var(--bila)}
   <clipPath id="hl-telo"><rect x="14" y="14" width="572" height="772" rx="40"/></clipPath>
 </defs></svg>
 
-<div class="hlasovani" id="hlasovani">
+<div class="hlasovani" id="hlasovani" role="dialog" aria-modal="true" aria-label="Hráč zápasu">
   <div class="hl-hlava">
-    <h2>Hráč zápasu</h2>
+    <div>
+      <h2>Kdo byl hráčem zápasu?</h2>
+      <div class="hl-podtitul" id="hl-podtitul"></div>
+    </div>
     <button class="hl-zavrit" onclick="zavriHlasovani()" aria-label="Zavřít">✕</button>
   </div>
-  <div class="hl-podtitul" id="hl-podtitul"></div>
   <div class="hl-zapasy" id="hl-zapasy"></div>
 
   <div class="hl-stred">
-    <div class="hl-scena" id="hl-scena"><div class="hl-kruh" id="hl-kruh"></div></div>
-
+    <div class="hl-scena" id="hl-scena">
+      <div class="hl-cislo-pozadi" id="hl-cislo" aria-hidden="true"></div>
+      <div class="hl-kruh" id="hl-kruh"></div>
+      <button class="hl-sipka vlevo" onclick="hlPosun(-1)" aria-label="Předchozí hráč">‹</button>
+      <button class="hl-sipka vpravo" onclick="hlPosun(1)" aria-label="Další hráč">›</button>
+    </div>
     <div class="hl-spodek">
-    <div class="hl-otazka">Kdo byl podle tebe hráčem zápasu?</div>
-    <button class="tlacitko-hlavni" id="hl-poslat" onclick="hlPosli()">Dát hlas</button>
+      <p class="hl-vybrany" id="hl-vybrany" aria-live="polite"></p>
+      <div class="hl-cisla" id="hl-cisla"></div>
+      <button class="tlacitko-hlavni" id="hl-poslat" onclick="hlPosli()">Dát hlas</button>
     </div>
   </div>
 
-  <div class="hl-hotovo">
-    <div class="hl-fajfka">✓</div>
-    <h3>Hlas uložen</h3>
-    <p id="hl-hotovo-text">Výsledek se ukáže, až odhlasují všichni ze zápasu.</p>
+  <div class="hl-hotovo" id="hl-hotovo">
+    <div class="hl-komu" id="hl-komu"></div>
+    <div class="hl-ulozeno" id="hl-ulozeno">✓ Hlas uložen</div>
+    <h3 id="hl-hotovo-jmeno"></h3>
+    <p id="hl-hotovo-text"></p>
+    <button class="tlacitko-hlavni" id="hl-dal"></button>
     <button class="hl-zmena" onclick="hlZmenit()">Změnit hlas</button>
   </div>
 </div>
@@ -1863,6 +2045,7 @@ async function nastartuj(){
   document.querySelectorAll('.jen-trener').forEach(e=>{
     e.style.display = jeTrener() ? 'flex' : 'none';
   });
+  document.getElementById('nav-sprava').classList.toggle('videt', jeTrener());
 
   prekresli();
 }
@@ -2479,7 +2662,7 @@ function pripojTahani(){
   const obsah=document.getElementById('plachta-obsah');
   let start=0, posun=0, tahame=false;
 
-  const zacni=(y)=>{ if(obsah.scrollTop>2) return; start=y; posun=0; tahame=true;
+  const zacni=(y)=>{ if(obsah.scrollTop>2 || matchMedia('(min-width:900px)').matches) return; start=y; posun=0; tahame=true;
                      obsah.style.transition='none'; };
   const tahni=(y,e)=>{
     if(!tahame) return;
@@ -2890,8 +3073,15 @@ document.getElementById('typ-prepinac').addEventListener('click', e=>{
   document.getElementById('pole-sraz').style.display=typ==='zapas'?'grid':'none';
 });
 document.addEventListener('keydown', e=>{
+  const hlasuje = document.getElementById('hlasovani').classList;
+  if(hlasuje.contains('otevreno') && !hlasuje.contains('odeslano')){
+    if(e.key==='ArrowLeft')  hlPosun(-1);
+    if(e.key==='ArrowRight') hlPosun(1);
+  }
   if(e.key!=='Escape') return;
-  if(document.getElementById('modal-zprava').classList.contains('otevreno')) zavriZpravu();
+  if(hlasuje.contains('otevreno')) zavriHlasovani();
+  else if(document.getElementById('vyberHrace').classList.contains('otevreno')) zavriVyberHrace();
+  else if(document.getElementById('modal-zprava').classList.contains('otevreno')) zavriZpravu();
   else if(document.getElementById('menu-plachta').classList.contains('otevreno')) zavriMenu();
   else if(document.getElementById('modal').classList.contains('otevreno')) zavriModal();
   else if(otevrenaUdalost) zavriDetail();
@@ -2901,7 +3091,7 @@ document.addEventListener('keydown', e=>{
    HRÁČ ZÁPASU — hlasování
    ============================================================ */
 
-const HL_ROZESTUP = 1.0;          // odstup středů sousedů v šířkách postavičky
+const HL_ROZESTUP = 0.78;         // odstup středů sousedů v šířkách postavičky
 const HL_DOHLED = 3;              // kolik postaviček na každou stranu kreslit
 
 const skoncil     = (u) => new Date() >= (u.konec || u.zacatek);
@@ -3061,22 +3251,21 @@ function vykresliHlasovaciVyzvu(){
   el.innerHTML = '';
 }
 
-/* ---------- karta hráče ---------- */
-
-function hlKarta(p){
-  return `
-    <img src="${obrazekHrace(p)}" alt="" draggable="false">
-    <span class="hl-popis">
-      ${p.cislo != null ? `<b>#${p.cislo}</b>` : ''}${escapuj(p.jmeno)}
-    </span>`;
-}
-
 /* ---------- prstenec ---------- */
 
 const hl = {
   udalost:null, zapas:1, hraci:[], pozice:0, cil:0, rychlost:0,
-  tazeni:false, poslX:0, poslCas:0, bezi:false, posunuto:0, rozestup:200, vybrany:-1
+  tazeni:false, poslX:0, poslCas:0, bezi:false, posunuto:0, rozestup:200, ukazany:-1,
+  uklada:false,
+  hlasy:{}            // co jsem odeslal teď, ať to nepřepíše opožděné načtení
 };
+
+/* Kdo je vybraný. Při dojezdu platí hráč, u kterého se prstenec zastaví,
+   ne ten, který zrovna projíždí středem. Jinak by hlas dostal někdo jiný. */
+function hlVybrany(){
+  const n = hl.hraci.length;
+  return n ? ((Math.round(hl.tazeni ? hl.pozice : hl.cil) % n) + n) % n : -1;
+}
 
 const HL_CITLIVOST = 88;    // pixelů na jednu kartu
 const HL_MAX_SKOK  = 2;     // o kolik karet nejvýš dojede švih
@@ -3084,24 +3273,42 @@ const HL_PRAH      = 3.5;   // karet za sekundu, pod tím se nedojíždí
 
 function hlRozmery(){
   const scena = document.getElementById('hl-scena');
-  const spodek = document.querySelector('.hl-spodek');
-  if(!scena || !document.getElementById('hlasovani').clientHeight) return;
-
-  /* Karta se řídí šířkou okna, ale nesmí přerůst místo, které po
-     spodním bloku zbude — jinak by se skupina rozjela mimo obrazovku. */
-  /* Výška prostředního bloku se sama řídí scénou, kterou tu teprve počítám,
-     takže dostupné místo beru z celé vrstvy minus všechno ostatní. */
-  const vrstva = document.getElementById('hlasovani');
-  let obsazeno = spodek.offsetHeight + 24;
-  for(const e of ['.hl-hlava','.hl-podtitul','.hl-zapasy'])
-    obsazeno += document.querySelector(e)?.offsetHeight || 0;
-  const misto = vrstva.clientHeight - obsazeno;
-  /* postavička je v poměru 4:5, pod ní ještě řádek se jménem */
-  const podleVysky = Math.max(120, (misto - 46) / 1.25);
-  const sirka = Math.min(scena.clientWidth * 0.56, 250, podleVysky);
-  scena.style.height = Math.round(sirka * 1.25 + 46) + 'px';
+  if(!scena || !scena.clientHeight) return;
+  /* Postavička je v poměru 4:5 a stojí na spodní hraně scény. */
+  const sirka = Math.min(scena.clientWidth * 0.66, 300, (scena.clientHeight - 6) / 1.25);
   scena.style.setProperty('--hl-kw', sirka + 'px');
+  scena.style.setProperty('--hl-pismo', Math.round(Math.min(sirka * 1.35, scena.clientWidth * .74)) + 'px');
   hl.rozestup = sirka * HL_ROZESTUP;
+}
+window.addEventListener('resize', ()=>{ if(hl.udalost){ hlRozmery(); hlVykresli(); } });
+
+/* Jméno, velké číslo a zvýrazněné tlačítko drží s vybraným hráčem. */
+function hlUkazVybraneho(){
+  const i = hlVybrany();
+  if(i === hl.ukazany) return;
+  hl.ukazany = i;
+  const p = hl.hraci[i];
+  if(!p) return;
+  document.getElementById('hl-vybrany').textContent = p.jmeno;
+  document.getElementById('hl-cislo').textContent = p.cislo ?? '';
+  [...document.getElementById('hl-cisla').children].forEach((b,j)=>{
+    b.classList.toggle('aktivni', j === i);
+    b.setAttribute('aria-pressed', j === i);
+  });
+}
+
+/* Dojede k hráči kratší cestou dokola. */
+function hlJdiNa(i){
+  const n = hl.hraci.length;
+  let d = i - hlVybrany();
+  while(d >  n/2) d -= n;
+  while(d < -n/2) d += n;
+  hlPosun(d);
+}
+function hlPosun(d){
+  if(!d || !hl.hraci.length) return;
+  hl.cil = Math.round(hl.cil) + d;
+  hlRozjed();
 }
 
 function hlVykresli(){
@@ -3119,7 +3326,7 @@ function hlVykresli(){
     karty[i].style.filter     = `brightness(${Math.max(.32, 1 - a * .34)})`;
     karty[i].style.zIndex     = String(1000 - Math.round(a * 10));
   }
-  hl.vybrany = ((Math.round(hl.pozice) % n) + n) % n;
+  hlUkazVybraneho();
 }
 
 function hlDosedej(){
@@ -3147,6 +3354,7 @@ function hlPripojOvladani(){
   scena.dataset.pripojeno = '1';
 
   scena.addEventListener('pointerdown', e=>{
+    if(e.target.closest('.hl-sipka')) return;
     hl.tazeni = true; hl.bezi = false; hl.posunuto = 0; hl.rychlost = 0;
     hl.poslX = e.clientX; hl.poslCas = performance.now();
     scena.setPointerCapture?.(e.pointerId);
@@ -3178,13 +3386,7 @@ function hlPripojOvladani(){
     if(hl.posunuto > 8) return;
     const k = e.target.closest('.hl-karta');
     if(!k) return;
-    const n = hl.hraci.length;
-    let d = +k.dataset.i - hl.vybrany;
-    while(d >  n/2) d -= n;
-    while(d < -n/2) d += n;
-    if(!d) return;
-    hl.cil = Math.round(hl.pozice) + d;
-    hlRozjed();
+    hlJdiNa(+k.dataset.i);
   });
 }
 
@@ -3196,7 +3398,8 @@ async function otevriHlasovani(id){
   if(!jsemUcastnik(u)){ toast('Hlasovat můžou jen ti, kdo u zápasu byli.'); return; }
 
   hl.udalost = u;
-  hl.hraci = ucastniciZapasu(u).filter(p => p.id !== stav.ja.id);
+  hl.hraci = ucastniciZapasu(u).filter(p => p.id !== stav.ja.id)
+    .sort((a,b) => (a.cislo ?? 999) - (b.cislo ?? 999));     // podle čísla dresu, ať se dá hledat
   if(!hl.hraci.length){ toast('U zápasu nebyl nikdo další.'); return; }
 
   const zapasy = zapasyUdalosti(u);
@@ -3211,93 +3414,129 @@ async function otevriHlasovani(id){
   document.getElementById('hlasovani').classList.add('otevreno');
   document.body.style.overflow = 'hidden';
 
+  hl.pozice = hl.cil = 0; hl.ukazany = -1; hl.tazeni = false;
+  const tlacitko = document.getElementById('hl-poslat');
+  tlacitko.disabled = true;               // dokud není vidět, pro koho se hlasuje
   await pripravPostavicky(hl.hraci);
+  if(hl.udalost !== u) return;            // mezitím zavřeno
 
   document.getElementById('hl-kruh').innerHTML = hl.hraci.map((p,i)=>
-    `<div class="hl-karta" data-i="${i}">${hlKarta(p)}</div>`).join('');
+    `<div class="hl-karta" data-i="${i}"><img src="${obrazekHrace(p)}" alt="" draggable="false"></div>`).join('');
+  /* sloupce podle počtu lidí, ať v posledním řádku nezbude jeden sám */
+  const lidi = hl.hraci.length;
+  document.getElementById('hl-cisla').style.setProperty('--hl-sloupcu', lidi > 16 ? 9 : lidi > 14 ? 8 : 7);
+  document.getElementById('hl-cisla').innerHTML = hl.hraci.map((p,i)=>
+    `<button onclick="hlJdiNa(${i})" aria-label="${escapuj(p.jmeno)}">${p.cislo ?? iniciály(p.jmeno)}</button>`).join('');
 
   hlPripojOvladani();
-  hlRozmery();
-  hlVejdiSeJmena();
+  tlacitko.disabled = hl.uklada;
   hlPrepniZapas(hl.zapas);
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(hlVejdiSeJmena);
 }
 
-function hlVejdiSeJmena(){
-  document.querySelectorAll('#hl-kruh text.hl-jmeno').forEach(t=>{
-    let px = 52;
-    t.setAttribute('font-size', px);
-    while(t.getComputedTextLength() > 500 && px > 26){
-      px -= 2; t.setAttribute('font-size', px);
-    }
-  });
-}
-
-function hlPrepniZapas(c){
-  const u = hl.udalost; if(!u) return;
-  hl.zapas = c;
-  const zapasy = zapasyUdalosti(u);
-  const ten = zapasy.find(z => z.c === c);
-
-  const el = document.getElementById('hl-zapasy');
-  el.className = 'hl-zapasy' + (zapasy.length > 1 ? ' dva' : '');
-  el.innerHTML = zapasy.map(z=>{
-    const stavText = !z.otevreno ? 'Uzavřeno' : z.mujHlas ? 'Odhlasováno' : 'Hlasování běží';
-    return `<button class="${z.c===c?'aktivni':''} ${(!z.otevreno||z.mujHlas)?'hotovo':''}"
+function hlVykresliZalozky(){
+  document.getElementById('hl-zapasy').innerHTML = zapasyUdalosti(hl.udalost).map(z=>{
+    const stavText = !z.otevreno ? 'Uzavřeno' : z.mujHlas ? '✓ Odhlasováno' : 'Čeká na tvůj hlas';
+    return `<button class="${z.c===hl.zapas?'aktivni':''} ${z.mujHlas?'hotovo':''}"
                     onclick="hlPrepniZapas(${z.c})">
       <span class="hl-kdo2">${escapuj(z.souper)}</span>
       <span class="hl-stav">${stavText}</span>
     </button>`;
   }).join('');
+}
 
-  const vrstva = document.getElementById('hlasovani');
-  const hotovo = !ten.otevreno || !!ten.mujHlas;
-  vrstva.classList.toggle('odeslano', hotovo);
-  document.getElementById('hl-hotovo-text').textContent = !ten.otevreno
-    ? 'Hlasování je uzavřené.'
-    : 'Výsledek se ukáže, až odhlasují všichni ze zápasu.';
+/* Potvrzení: komu hlas šel a co dál. */
+function hlVykresliHotovo(){
+  const zapasy = zapasyUdalosti(hl.udalost);
+  const ten = zapasy.find(z => z.c === hl.zapas);
+  const dalsi = zapasy.find(z => z.c !== hl.zapas && z.otevreno && !z.mujHlas);
+  const komu = ten.mujHlas && stav.profily.find(p => p.id === ten.mujHlas);
+
+  document.getElementById('hl-hotovo').classList.toggle('bez-hlasu', !komu);
+  const obrazek = document.getElementById('hl-komu');
+  obrazek.hidden = !komu;
+  obrazek.innerHTML = komu
+    ? `<div class="hl-cislo-pozadi" aria-hidden="true">${komu.cislo ?? ''}</div><img src="${obrazekHrace(komu)}" alt="">` : '';
+  document.getElementById('hl-ulozeno').style.display = komu ? '' : 'none';
+  document.getElementById('hl-hotovo-jmeno').textContent = komu ? komu.jmeno : 'Hlasování je uzavřené';
+  document.getElementById('hl-hotovo-text').textContent =
+      dalsi         ? 'Ještě zbývá vybrat hráče druhého zápasu.'
+    : ten.otevreno  ? 'Výsledek se ukáže, až odhlasují všichni ze zápasu.'
+    :                 'Výsledek najdeš v detailu zápasu.';
   document.querySelector('.hl-zmena').style.display = ten.otevreno ? '' : 'none';
 
-  if(!hotovo){
-    // začni u toho, komu jsem hlas dal minule, jinak od začátku
-    const kde = ten.mujHlas ? hl.hraci.findIndex(p=>p.id===ten.mujHlas) : 0;
-    hl.pozice = hl.cil = Math.max(0, kde);
-    requestAnimationFrame(()=>{ hlRozmery(); hlVykresli(); });
-  }
+  const dal = document.getElementById('hl-dal');
+  dal.textContent = dalsi ? 'Hlasovat dál: ' + dalsi.souper : 'Hotovo';
+  dal.onclick = dalsi ? () => hlPrepniZapas(dalsi.c) : zavriHlasovani;
+}
+
+function hlPrepniZapas(c){
+  const u = hl.udalost; if(!u) return;
+  hl.zapas = c;
+  hlVykresliZalozky();
+
+  const ten = zapasyUdalosti(u).find(z => z.c === c);
+  const hotovo = !ten.otevreno || !!ten.mujHlas;
+  const vrstva = document.getElementById('hlasovani');
+  vrstva.classList.remove('prave-odeslano');
+  vrstva.classList.toggle('odeslano', hotovo);
+  if(hotovo) hlVykresliHotovo(); else hlNastav(0);
+}
+
+/* Postaví prstenec na daného hráče bez dojezdu. */
+function hlNastav(i){
+  hl.pozice = hl.cil = Math.max(0, i);
+  hl.ukazany = -1;
+  requestAnimationFrame(()=>{ hlRozmery(); hlVykresli(); });
 }
 
 function hlZmenit(){
   const ten = zapasyUdalosti(hl.udalost).find(z=>z.c===hl.zapas);
   if(!ten || !ten.otevreno){ toast('Hlasování je uzavřené.'); return; }
   document.getElementById('hlasovani').classList.remove('odeslano');
-  const kde = ten.mujHlas ? hl.hraci.findIndex(p=>p.id===ten.mujHlas) : 0;
-  hl.pozice = hl.cil = Math.max(0, kde);
-  requestAnimationFrame(()=>{ hlRozmery(); hlVykresli(); });
+  hlNastav(hl.hraci.findIndex(p=>p.id===ten.mujHlas));
 }
 
 async function hlPosli(){
-  const p = hl.hraci[hl.vybrany];
-  if(!p || !hl.udalost) return;
+  const p = hl.hraci[hlVybrany()], u = hl.udalost, zapas = hl.zapas;
+  if(!p || !u || hl.uklada) return;
   const tlacitko = document.getElementById('hl-poslat');
+  hl.uklada = true;
   tlacitko.disabled = true;
+  tlacitko.textContent = 'Ukládám hlas…';
 
   const {error} = await db.from('hlasovani').upsert({
-    udalost_id: hl.udalost.id,
-    zapas: hl.zapas,
+    udalost_id: u.id,
+    zapas,
     hlasujici_id: stav.ja.id,
     hrac_id: p.id
   }, {onConflict:'udalost_id,zapas,hlasujici_id'});
 
+  hl.uklada = false;
   tlacitko.disabled = false;
-  if(error){ toast(error.message.replace(/^.*?:\s*/, '')); return; }
+  tlacitko.textContent = 'Dát hlas';
+  if(error){ toast('Hlas se neuložil: ' + error.message); return; }
 
-  stav.mujHlas[hl.udalost.id+':'+hl.zapas] = p.id;
-  delete stav.vysledky[hl.udalost.id];
-  delete stav.hlasStav[hl.udalost.id];    // ať se ve Správě přepočítá počet
-  await nactiVse();
-  hl.udalost = stav.udalosti.find(x=>x.id===hl.udalost.id) || hl.udalost;
+  hl.hlasy[u.id+':'+zapas] = stav.mujHlas[u.id+':'+zapas] = p.id;
+  delete stav.vysledky[u.id];
+  delete stav.hlasStav[u.id];             // ať se ve Správě přepočítá počet
+
+  /* Hlas je uložený, potvrzení ukážeme hned. Zbytek dat se dotáhne na pozadí. */
+  const jeOtevreny = () => hl.udalost && hl.udalost.id === u.id;
+  if(jeOtevreny()){
+    if(hl.zapas === zapas){
+      hlPrepniZapas(zapas);
+      document.getElementById('hlasovani').classList.add('prave-odeslano');
+    } else hlVykresliZalozky();
+  }
+
+  try{ await nactiVse(); }catch(e){ return; }   // chybu už ohlásilo nactiVse
+  Object.assign(stav.mujHlas, hl.hlasy);
   prekresli();
-  hlPrepniZapas(hl.zapas);
+  if(jeOtevreny()){
+    hl.udalost = stav.udalosti.find(x=>x.id===u.id) || hl.udalost;
+    hlVykresliZalozky();
+    if(document.getElementById('hlasovani').classList.contains('odeslano')) hlVykresliHotovo();
+  }
 }
 
 function zavriHlasovani(){
